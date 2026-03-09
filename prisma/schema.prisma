@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  price       Float
+  category    String
+  description String?
+  measures    String?
+  images      String   // JSON array stored as string
+  stock       Int      @default(0)
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  orderItems OrderItem[]
+  analytics  AnalyticsEvent[]
+  wishlist   WishlistItem[]
+}
+
+model Order {
+  id             Int         @id @default(autoincrement())
+  items          OrderItem[]
+  total          Float
+  discount       Float       @default(0)
+  coupon         String?
+  status         String      @default("pending")
+  customerName   String?
+  customerPhone  String?
+  customerCity   String?
+  customerNeighborhood String?
+  customerIp     String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @default(now()) @updatedAt
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Float
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Coupon {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  discount    Float    // percentage (e.g. 10 = 10%)
+  active      Boolean  @default(true)
+  maxUses     Int?     // null = unlimited
+  usedCount   Int      @default(0)
+  expiresAt   DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model WishlistItem {
+  id        Int      @id @default(autoincrement())
+  sessionId String   // anonymous session identifier
+  productId Int
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, productId])
+}
+
+model AnalyticsEvent {
+  id        Int      @id @default(autoincrement())
+  type      String   // "page_view", "product_click", "add_to_cart", "whatsapp_click", "checkout"
+  productId Int?
+  page      String?
+  metadata  String?  // JSON extra data
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  product Product? @relation(fields: [productId], references: [id])
+}
+
+model SiteConfig {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
