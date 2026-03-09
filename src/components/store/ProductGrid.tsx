@@ -79,31 +79,35 @@ export default function ProductGrid() {
   }, [products, filter, search, sort]);
 
   return (
-    <section id="produtos" className="py-16 px-4 max-w-7xl mx-auto">
+    <section id="produtos" className="py-20 px-4 max-w-7xl mx-auto">
       {/* Section Header */}
-      <div className="text-center mb-10 animate-fade-in-up">
+      <div className="text-center mb-12 animate-fade-in-up">
+        <span className="inline-block text-wine text-xs font-semibold uppercase tracking-[0.25em] mb-3">
+          Nossa Coleção
+        </span>
         <h2
-          className="text-2xl md:text-3xl font-bold text-gray-800 tracking-wide uppercase mb-2"
+          className="text-2xl md:text-4xl font-bold text-wine-deep tracking-wide mb-3"
           style={{ fontFamily: "var(--font-display)" }}
         >
-          Catálogo de Produtos
+          Peças Exclusivas
         </h2>
-        <p className="text-gray-500 text-sm">
-          Escolha sua peça exclusiva e peça pelo WhatsApp
+        <div className="w-12 h-0.5 bg-wine/30 mx-auto mb-4" />
+        <p className="text-gray-500 text-sm max-w-md mx-auto">
+          Cada joia é feita à mão com carinho e dedicação. Escolha a sua e peça pelo WhatsApp.
         </p>
       </div>
 
       {/* Filters */}
-      <div className="flex flex-wrap justify-center gap-2 mb-6 animate-fade-in-up">
+      <div className="flex flex-wrap justify-center gap-2 mb-8 animate-fade-in-up">
         {categories.map((cat) => (
           <button
             key={cat}
             onClick={() => setFilter(cat)}
-            className={`px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-300 border
+            className={`px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider transition-all duration-300
               ${
                 filter === cat
-                  ? "bg-copper text-white border-copper shadow-md"
-                  : "bg-white text-gray-500 border-gray-200 hover:border-copper hover:text-copper"
+                  ? "bg-wine-deep text-white shadow-md shadow-wine-deep/20"
+                  : "bg-surface text-gray-500 border border-wine/10 hover:border-wine/40 hover:text-wine hover:shadow-sm"
               }`}
           >
             {cat === "todos" ? "Todos" : cat.charAt(0).toUpperCase() + cat.slice(1)}
@@ -120,9 +124,9 @@ export default function ProductGrid() {
             placeholder="O que você procura?"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white
+            className="w-full pl-11 pr-4 py-3 rounded-full border border-wine/10 bg-surface
               text-sm text-gray-700 placeholder:text-gray-400
-              focus:outline-none focus:ring-2 focus:ring-copper/30 focus:border-copper
+              focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine
               transition-all duration-300"
           />
         </div>
@@ -130,9 +134,9 @@ export default function ProductGrid() {
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value)}
-            className="appearance-none w-full sm:w-auto px-5 py-3 pr-10 rounded-full border border-gray-200 bg-white
+            className="appearance-none w-full sm:w-auto px-5 py-3 pr-10 rounded-full border border-wine/10 bg-surface
               text-sm text-gray-600 font-medium
-              focus:outline-none focus:ring-2 focus:ring-copper/30 focus:border-copper
+              focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine
               transition-all duration-300 cursor-pointer"
           >
             <option value="newest">Mais Recentes</option>
@@ -146,10 +150,10 @@ export default function ProductGrid() {
 
       {/* Results count */}
       {!loading && (
-        <p className="text-center text-xs text-gray-400 mb-6">
+        <p className="text-center text-xs text-gray-400 mb-8">
           {filtered.length} {filtered.length === 1 ? "produto encontrado" : "produtos encontrados"}
           {priceRange.min !== priceRange.max && (
-            <span className="ml-2">
+            <span className="ml-2 text-wine/60">
               • R$ {priceRange.min.toFixed(0)} — R$ {priceRange.max.toFixed(0)}
             </span>
           )}
@@ -158,34 +162,38 @@ export default function ProductGrid() {
 
       {/* Grid */}
       {loading ? (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-white rounded-2xl overflow-hidden animate-pulse">
-              <div className="aspect-square bg-gray-100" />
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-7">
+          {[...Array(8)].map((_, i) => (
+            <div key={i} className="bg-surface rounded-2xl overflow-hidden">
+              <div className="aspect-square animate-shimmer" />
               <div className="p-4 space-y-3">
-                <div className="h-4 bg-gray-100 rounded w-3/4" />
-                <div className="h-5 bg-gray-100 rounded w-1/2" />
-                <div className="h-10 bg-gray-100 rounded-full" />
+                <div className="h-4 animate-shimmer rounded w-3/4" />
+                <div className="h-5 animate-shimmer rounded w-1/2" />
+                <div className="h-10 animate-shimmer rounded-full" />
               </div>
             </div>
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-gray-400">
-          <p className="text-lg">Nenhum produto encontrado</p>
+        <div className="text-center py-24 text-gray-400">
+          <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mx-auto mb-4">
+            <Search size={24} className="text-gray-300" />
+          </div>
+          <p className="text-base font-medium text-gray-500">Nenhum produto encontrado</p>
+          <p className="text-sm text-gray-400 mt-1">Tente ajustar os filtros ou busca</p>
           <button
             onClick={() => {
               setSearch("");
               setFilter("todos");
               setSort("newest");
             }}
-            className="mt-3 text-copper text-sm font-medium hover:underline"
+            className="mt-4 text-wine text-sm font-semibold hover:underline underline-offset-4"
           >
             Limpar filtros
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 stagger-children">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-7 stagger-children">
           {filtered.map((product) => (
             <ProductCard key={product.id} product={product} onTrack={trackEvent} />
           ))}

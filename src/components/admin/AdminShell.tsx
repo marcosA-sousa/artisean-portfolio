@@ -54,7 +54,7 @@ export default function AdminShell({ user, children }: AdminShellProps) {
           <div className="flex items-center justify-between px-6 h-16 border-b border-gray-100">
             <Link href="/admin">
               <span
-                className="text-lg font-bold text-copper tracking-[0.15em] uppercase"
+                className="text-lg font-bold text-wine tracking-[0.15em] uppercase"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 ARTISEAN
@@ -82,7 +82,7 @@ export default function AdminShell({ user, children }: AdminShellProps) {
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
                     ${
                       isActive
-                        ? "bg-copper/10 text-copper"
+                        ? "bg-wine/10 text-wine"
                         : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
                     }`}
                 >
@@ -135,7 +135,7 @@ export default function AdminShell({ user, children }: AdminShellProps) {
           </button>
           <div className="flex-1" />
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-copper/20 flex items-center justify-center text-copper text-xs font-bold">
+            <div className="w-8 h-8 rounded-full bg-wine/20 flex items-center justify-center text-wine text-xs font-bold">
               {(user.name || "A")[0].toUpperCase()}
             </div>
           </div>

@@ -71,7 +71,7 @@ function CouponForm({
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               required
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper uppercase"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine uppercase"
               placeholder="EX: VENDA20"
             />
           </div>
@@ -88,7 +88,7 @@ function CouponForm({
               value={discount}
               onChange={(e) => setDiscount(e.target.value)}
               required
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
               placeholder="10"
             />
           </div>
@@ -102,7 +102,7 @@ function CouponForm({
               min="1"
               value={maxUses}
               onChange={(e) => setMaxUses(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
               placeholder="Ilimitado"
             />
           </div>
@@ -115,7 +115,7 @@ function CouponForm({
               type="date"
               value={expiresAt}
               onChange={(e) => setExpiresAt(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
             />
           </div>
 
@@ -130,7 +130,7 @@ function CouponForm({
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 py-2.5 rounded-lg bg-copper text-white text-sm font-semibold hover:bg-copper-light transition-colors disabled:opacity-50"
+              className="flex-1 py-2.5 rounded-lg bg-wine text-white text-sm font-semibold hover:bg-wine-light transition-colors disabled:opacity-50"
             >
               {saving ? "Salvando..." : coupon ? "Salvar" : "Criar Cupom"}
             </button>
@@ -187,7 +187,7 @@ export default function AdminCouponsPage() {
             setEditingCoupon(null);
             setFormOpen(true);
           }}
-          className="flex items-center gap-2 px-4 py-2.5 bg-copper text-white rounded-xl text-sm font-semibold hover:bg-copper-light transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2.5 bg-wine text-white rounded-xl text-sm font-semibold hover:bg-wine-light transition-colors shadow-sm"
         >
           <Plus size={16} />
           Novo Cupom
@@ -230,7 +230,7 @@ export default function AdminCouponsPage() {
                           {coupon.code}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-center font-semibold text-copper">
+                      <td className="py-3 px-4 text-center font-semibold text-wine">
                         {coupon.discount}%
                       </td>
                       <td className="py-3 px-4 text-center hidden sm:table-cell text-gray-600">

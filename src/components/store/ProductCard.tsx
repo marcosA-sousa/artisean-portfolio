@@ -52,20 +52,25 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
     <Link
       href={`/products/${product.slug}`}
       onClick={() => onTrack?.("product_click", product.id)}
-      className="group bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm
-        hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+      className="group bg-surface rounded-2xl overflow-hidden max-w-[300px] w-full mx-auto
+        shadow-[0_2px_8px_rgba(59,15,15,0.06)] hover:shadow-[0_12px_40px_rgba(59,15,15,0.12)]
+        hover:-translate-y-1.5 transition-all duration-500 cursor-pointer flex flex-col"
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden bg-gray-50">
+      <div className="relative aspect-4/5 overflow-hidden bg-gray-50">
         <Image
           src={product.images[0] || "/placeholder.jpg"}
           alt={product.name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
         />
+
+        {/* Gradient overlay on hover */}
+        <div className="absolute inset-0 bg-linear-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
         <div className="absolute top-3 left-3">
-          <span className="bg-white/90 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-copper px-2.5 py-1 rounded-full">
+          <span className="bg-wine-deep/90 backdrop-blur-sm text-[10px] font-semibold uppercase tracking-wider text-white px-2.5 py-1 rounded-full shadow-sm">
             {product.category}
           </span>
         </div>
@@ -73,18 +78,18 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
         {/* Wishlist button */}
         <button
           onClick={handleWishlist}
-          className={`absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 ${
+          className={`absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 shadow-sm ${
             wishlisted
-              ? "bg-red-50 text-red-500"
-              : "bg-white/80 backdrop-blur-sm text-gray-400 opacity-0 group-hover:opacity-100"
+              ? "bg-red-50 text-red-500 scale-100"
+              : "bg-white/90 backdrop-blur-sm text-gray-400 opacity-0 group-hover:opacity-100 scale-90 group-hover:scale-100"
           }`}
         >
           <Heart size={14} fill={wishlisted ? "currentColor" : "none"} />
         </button>
 
         {outOfStock && (
-          <div className="absolute inset-0 bg-black/30 flex items-center justify-center">
-            <span className="bg-white text-red-600 font-bold text-[10px] px-3 py-1 rounded-full uppercase">
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px] flex items-center justify-center">
+            <span className="bg-white text-red-600 font-bold text-[10px] px-3 py-1 rounded-full uppercase shadow-sm">
               Esgotado
             </span>
           </div>
@@ -92,7 +97,7 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
 
         {!outOfStock && product.stock <= 5 && (
           <div className="absolute bottom-3 left-3">
-            <span className="bg-orange-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full">
+            <span className="bg-orange-500 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm">
               Últimas {product.stock}!
             </span>
           </div>
@@ -102,23 +107,26 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
       {/* Info */}
       <div className="p-4 flex flex-col flex-1">
         <h3
-          className="text-sm font-semibold text-gray-800 mb-1 line-clamp-2"
+          className="text-sm font-semibold text-gray-800 mb-1.5 line-clamp-2 leading-snug"
           style={{ fontFamily: "var(--font-display)" }}
         >
           {product.name}
         </h3>
 
-        <p className="text-lg font-bold text-copper mt-auto mb-3">
-          {formatPrice(product.price)}
-        </p>
+        <div className="mt-auto mb-3">
+          <p className="text-lg font-bold text-wine-deep">
+            {formatPrice(product.price)}
+          </p>
+          <p className="text-[10px] text-gray-400 mt-0.5">pagamento via PIX</p>
+        </div>
 
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
-          className="w-full flex items-center justify-center gap-2 bg-linear-to-r from-wine to-copper text-white
-            py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider
-            hover:from-copper hover:to-wine transition-all duration-300 shadow-md hover:shadow-lg
-            disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full flex items-center justify-center gap-2 bg-wine-deep text-white
+            py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider
+            hover:bg-wine transition-all duration-300 shadow-md shadow-wine-deep/20
+            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-wine-deep"
         >
           <ShoppingBag size={14} />
           {outOfStock ? "Esgotado" : "Comprar"}

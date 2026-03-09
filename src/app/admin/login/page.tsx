@@ -38,7 +38,7 @@ export default function AdminLoginPage() {
         {/* Logo */}
         <div className="text-center mb-8">
           <h1
-            className="text-3xl font-bold text-copper tracking-[0.2em] uppercase"
+            className="text-3xl font-bold text-wine tracking-[0.2em] uppercase"
             style={{ fontFamily: "var(--font-display)" }}
           >
             ARTISEAN
@@ -49,7 +49,7 @@ export default function AdminLoginPage() {
         {/* Card */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
           <div className="flex items-center gap-2 mb-6">
-            <Lock size={18} className="text-copper" />
+            <Lock size={18} className="text-wine" />
             <h2 className="text-lg font-semibold text-gray-800">Entrar</h2>
           </div>
 
@@ -69,7 +69,7 @@ export default function AdminLoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   className="w-full pl-10 pr-4 py-2.5 rounded-lg border border-gray-200 text-sm
-                    focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper transition-all"
+                    focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine transition-all"
                   placeholder="admin@artisean.com"
                 />
               </div>
@@ -90,7 +90,7 @@ export default function AdminLoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   className="w-full pl-10 pr-10 py-2.5 rounded-lg border border-gray-200 text-sm
-                    focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper transition-all"
+                    focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine transition-all"
                   placeholder="••••••••"
                 />
                 <button
@@ -112,8 +112,8 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 bg-copper text-white rounded-lg font-semibold text-sm uppercase tracking-wide
-                hover:bg-copper-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-2.5 bg-wine text-white rounded-lg font-semibold text-sm uppercase tracking-wide
+                hover:bg-wine-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {loading ? "Entrando..." : "Entrar"}
             </button>

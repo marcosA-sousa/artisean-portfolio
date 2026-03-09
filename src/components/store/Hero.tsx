@@ -85,10 +85,10 @@ export default function Hero() {
 
         <Link
           href="#produtos"
-          className="inline-flex items-center gap-2 bg-linear-to-r from-wine to-copper text-white
+          className="inline-flex items-center gap-2 bg-white/95 backdrop-blur-sm text-wine-deep
             px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-widest
-            hover:from-copper hover:to-wine hover:scale-105 transition-all duration-300
-            shadow-lg hover:shadow-xl"
+            hover:bg-white hover:scale-105 transition-all duration-300
+            shadow-[0_4px_20px_rgba(59,15,15,0.15)] hover:shadow-[0_8px_30px_rgba(59,15,15,0.2)]"
         >
           <Sparkles size={16} />
           Explorar Coleção

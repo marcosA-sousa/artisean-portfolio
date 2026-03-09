@@ -55,8 +55,8 @@ export default function AdminAnalyticsPage() {
               onClick={() => setDays(d)}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                 days === d
-                  ? "bg-copper text-white"
-                  : "bg-white border border-gray-200 text-gray-500 hover:border-copper hover:text-copper"
+                  ? "bg-wine text-white"
+                  : "bg-white border border-gray-200 text-gray-500 hover:border-wine hover:text-wine"
               }`}
             >
               {d}d
@@ -116,7 +116,7 @@ export default function AdminAnalyticsPage() {
       {/* Daily traffic chart */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6">
         <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2 mb-6">
-          <TrendingUp size={16} className="text-copper" />
+          <TrendingUp size={16} className="text-wine" />
           Tráfego Diário — Últimos {days} dias
         </h3>
         {stats.dailyViews.length === 0 ? (
@@ -139,7 +139,7 @@ export default function AdminAnalyticsPage() {
                   </span>
                   <div className="flex-1 bg-gray-100 rounded-full h-4">
                     <div
-                      className="bg-gradient-to-r from-copper to-copper-light rounded-full h-4 transition-all duration-700"
+                      className="bg-gradient-to-r from-wine to-wine-light rounded-full h-4 transition-all duration-700"
                       style={{ width: `${Math.max(pct, 2)}%` }}
                     />
                   </div>
@@ -156,7 +156,7 @@ export default function AdminAnalyticsPage() {
       {/* Top Products */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6">
         <h3 className="text-sm font-semibold text-gray-700 flex items-center gap-2 mb-4">
-          <BarChart3 size={16} className="text-copper" />
+          <BarChart3 size={16} className="text-wine" />
           Top Produtos por Cliques
         </h3>
         {stats.topProducts.length === 0 ? (

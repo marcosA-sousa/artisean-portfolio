@@ -106,23 +106,23 @@ export default function ProductDetail({ product, related }: Props) {
       <main className="pt-20 pb-20 md:pb-8">
         <div className="max-w-6xl mx-auto px-4">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-gray-400 mb-6">
-            <Link href="/" className="hover:text-copper transition-colors">
+          <div className="flex items-center gap-2 text-sm text-gray-400 mb-8">
+            <Link href="/" className="hover:text-wine transition-colors">
               Início
             </Link>
-            <span>/</span>
-            <Link href="/#produtos" className="hover:text-copper transition-colors">
+            <span className="text-gray-300">/</span>
+            <Link href="/#produtos" className="hover:text-wine transition-colors">
               Produtos
             </Link>
-            <span>/</span>
-            <span className="text-gray-600 truncate">{product.name}</span>
+            <span className="text-gray-300">/</span>
+            <span className="text-gray-600 truncate font-medium">{product.name}</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
             {/* Images Gallery */}
             <div className="space-y-4">
               {/* Main Image */}
-              <div className="relative aspect-square rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm">
+              <div className="relative aspect-square rounded-2xl overflow-hidden bg-white shadow-[0_4px_24px_rgba(59,15,15,0.08)]">
                 <Image
                   src={product.images[selectedImage] || "/placeholder.jpg"}
                   alt={product.name}
@@ -150,7 +150,7 @@ export default function ProductDetail({ product, related }: Props) {
                 )}
 
                 {/* Category badge */}
-                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-xs font-semibold uppercase tracking-wider text-copper px-3 py-1.5 rounded-full">
+                <span className="absolute top-4 left-4 bg-wine-deep/90 backdrop-blur-sm text-xs font-semibold uppercase tracking-wider text-white px-3 py-1.5 rounded-full shadow-sm">
                   {product.category}
                 </span>
 
@@ -172,8 +172,8 @@ export default function ProductDetail({ product, related }: Props) {
                       onClick={() => setSelectedImage(i)}
                       className={`relative w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
                         selectedImage === i
-                          ? "border-copper shadow-md"
-                          : "border-gray-200 hover:border-copper/50"
+                          ? "border-wine shadow-md"
+                          : "border-gray-200 hover:border-wine/50"
                       }`}
                     >
                       <Image src={img} alt="" fill className="object-cover" sizes="80px" />
@@ -186,15 +186,16 @@ export default function ProductDetail({ product, related }: Props) {
             {/* Product Info */}
             <div className="flex flex-col">
               <h1
-                className="text-2xl md:text-3xl font-bold text-gray-800 mb-2"
+                className="text-2xl md:text-3xl font-bold text-gray-800 mb-3 leading-tight"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 {product.name}
               </h1>
 
-              <p className="text-3xl font-bold text-copper mb-4">
+              <p className="text-3xl font-bold text-wine-deep mb-1">
                 {formatPrice(product.price)}
               </p>
+              <p className="text-xs text-gray-400 mb-5">pagamento via PIX</p>
 
               {product.stock > 0 && product.stock <= 5 && (
                 <p className="text-sm text-orange-600 font-medium mb-4">
@@ -212,8 +213,8 @@ export default function ProductDetail({ product, related }: Props) {
               )}
 
               {product.measures && (
-                <div className="flex items-start gap-2 mb-6 p-4 bg-white rounded-xl border border-gray-100">
-                  <Ruler size={16} className="text-copper shrink-0 mt-0.5" />
+                <div className="flex items-start gap-3 mb-6 p-4 bg-surface-warm rounded-xl">
+                  <Ruler size={16} className="text-wine shrink-0 mt-0.5" />
                   <div>
                     <h3 className="text-sm font-semibold text-gray-700 mb-1">Medidas</h3>
                     <p className="text-sm text-gray-500">{product.measures}</p>
@@ -222,8 +223,8 @@ export default function ProductDetail({ product, related }: Props) {
               )}
 
               {/* Delivery Info */}
-              <div className="flex items-start gap-2 mb-6 p-4 bg-white rounded-xl border border-gray-100">
-                <Truck size={16} className="text-copper shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 mb-6 p-4 bg-surface-warm rounded-xl">
+                <Truck size={16} className="text-wine shrink-0 mt-0.5" />
                 <div>
                   <h3 className="text-sm font-semibold text-gray-700 mb-1">Entrega</h3>
                   <p className="text-sm text-gray-500">
@@ -262,10 +263,10 @@ export default function ProductDetail({ product, related }: Props) {
                   <button
                     onClick={handleAddToCart}
                     disabled={outOfStock}
-                    className="flex-1 flex items-center justify-center gap-2 bg-linear-to-r from-wine to-copper text-white
-                      py-3.5 rounded-full font-semibold text-sm uppercase tracking-wider
-                      hover:from-copper hover:to-wine transition-all duration-300 shadow-lg hover:shadow-xl
-                      disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:from-wine disabled:hover:to-copper"
+                    className="flex-1 flex items-center justify-center gap-2 bg-wine-deep text-white
+                      py-3.5 rounded-xl font-semibold text-sm uppercase tracking-wider
+                      hover:bg-wine transition-all duration-300 shadow-lg shadow-wine-deep/20 hover:shadow-xl
+                      disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-wine-deep"
                   >
                     <ShoppingBag size={18} />
                     {outOfStock ? "Esgotado" : "Adicionar ao Carrinho"}
@@ -285,7 +286,7 @@ export default function ProductDetail({ product, related }: Props) {
 
                   <button
                     onClick={handleShare}
-                    className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:border-copper hover:text-copper transition-all duration-300"
+                    className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:border-wine hover:text-wine transition-all duration-300"
                     title="Compartilhar"
                   >
                     <Share2 size={18} />
@@ -299,7 +300,7 @@ export default function ProductDetail({ product, related }: Props) {
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-full border-2 border-whatsapp text-whatsapp font-semibold text-sm uppercase tracking-wider hover:bg-whatsapp hover:text-white transition-all duration-300"
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-whatsapp text-whatsapp font-semibold text-sm uppercase tracking-wider hover:bg-whatsapp hover:text-white transition-all duration-300"
                 >
                   <MessageCircle size={18} />
                   Perguntar no WhatsApp
@@ -310,14 +311,18 @@ export default function ProductDetail({ product, related }: Props) {
 
           {/* Related Products */}
           {related.length > 0 && (
-            <section className="mt-16">
-              <h2
-                className="text-xl font-bold text-gray-800 mb-6 uppercase tracking-wide"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Produtos Relacionados
-              </h2>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <section className="mt-20">
+              <div className="flex items-center gap-4 mb-8">
+                <div className="h-px flex-1 bg-gray-200" />
+                <h2
+                  className="text-xl font-bold text-gray-800 uppercase tracking-wide whitespace-nowrap"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  Produtos Relacionados
+                </h2>
+                <div className="h-px flex-1 bg-gray-200" />
+              </div>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
                 {related.map((p) => (
                   <ProductCard key={p.id} product={p} />
                 ))}

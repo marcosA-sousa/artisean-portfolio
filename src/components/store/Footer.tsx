@@ -5,8 +5,8 @@ import { Instagram, MessageCircle } from "lucide-react";
 export default function Footer() {
   return (
     <footer id="contato" className="bg-wine-deep text-white/70">
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div className="max-w-7xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-16">
           {/* Brand */}
           <div>
             <Image
@@ -32,17 +32,17 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/" className="text-sm hover:text-copper-light transition-colors">
+                <Link href="/" className="text-sm hover:text-white transition-colors">
                   Início
                 </Link>
               </li>
               <li>
-                <Link href="/#produtos" className="text-sm hover:text-copper-light transition-colors">
+                <Link href="/#produtos" className="text-sm hover:text-white transition-colors">
                   Produtos
                 </Link>
               </li>
               <li>
-                <Link href="/#contato" className="text-sm hover:text-copper-light transition-colors">
+                <Link href="/#contato" className="text-sm hover:text-white transition-colors">
                   Contato
                 </Link>
               </li>
@@ -63,7 +63,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center
-                  hover:bg-copper hover:border-copper transition-all duration-300 hover:-translate-y-1"
+                  hover:bg-wine hover:border-wine transition-all duration-300 hover:-translate-y-1"
               >
                 <Instagram size={18} />
               </a>
@@ -82,8 +82,8 @@ export default function Footer() {
       </div>
 
       {/* Copyright */}
-      <div className="border-t border-white/10 px-6 py-4">
-        <p className="text-center text-xs text-white/30 tracking-wide">
+      <div className="border-t border-white/10 px-6 py-5">
+        <p className="text-center text-xs text-white/25 tracking-wide">
           &copy; 2026 Artisean. Todos os direitos reservados.
         </p>
       </div>

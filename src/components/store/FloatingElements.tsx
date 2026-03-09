@@ -38,19 +38,19 @@ export function BottomNav() {
   const count = useCartStore((s) => s.getCount());
 
   return (
-    <nav className="fixed bottom-0 left-0 w-full bg-white border-t border-gray-100 z-50 md:hidden safe-area-bottom">
+    <nav className="fixed bottom-0 left-0 w-full bg-surface border-t border-wine/10 z-50 md:hidden safe-area-bottom">
       <div className="flex items-center justify-around py-2">
-        <Link href="/" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-copper transition-colors">
+        <Link href="/" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-wine transition-colors">
           <Home size={20} />
           <span className="text-[10px] font-medium">Início</span>
         </Link>
-        <Link href="/#produtos" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-copper transition-colors">
+        <Link href="/#produtos" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-wine transition-colors">
           <Search size={20} />
           <span className="text-[10px] font-medium">Buscar</span>
         </Link>
         <button
           onClick={() => setCartOpen(true)}
-          className="relative flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-copper transition-colors"
+          className="relative flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-wine transition-colors"
         >
           <ShoppingBag size={20} />
           {count > 0 && (
@@ -60,7 +60,7 @@ export function BottomNav() {
           )}
           <span className="text-[10px] font-medium">Carrinho</span>
         </button>
-        <Link href="/#contato" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-copper transition-colors">
+        <Link href="/#contato" className="flex flex-col items-center gap-0.5 py-1 px-3 text-gray-500 hover:text-wine transition-colors">
           <User size={20} />
           <span className="text-[10px] font-medium">Contato</span>
         </Link>

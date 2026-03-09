@@ -74,14 +74,14 @@ export default function TrackOrderPage() {
           {/* Back */}
           <Link
             href="/"
-            className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-copper mb-6 transition-colors"
+            className="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-wine mb-6 transition-colors"
           >
             <ArrowLeft size={14} />
             Voltar à loja
           </Link>
 
           <div className="text-center mb-8">
-            <Package size={40} className="mx-auto text-copper mb-3" />
+            <Package size={40} className="mx-auto text-wine mb-3" />
             <h1
               className="text-2xl font-bold text-gray-800 uppercase tracking-wide"
               style={{ fontFamily: "var(--font-display)" }}
@@ -104,13 +104,13 @@ export default function TrackOrderPage() {
                 placeholder="Número do pedido (ex: 1)"
                 className="w-full pl-11 pr-4 py-3 rounded-full border border-gray-200 bg-white
                   text-sm text-gray-700 placeholder:text-gray-400
-                  focus:outline-none focus:ring-2 focus:ring-copper/30 focus:border-copper"
+                  focus:outline-none focus:ring-2 focus:ring-wine/30 focus:border-wine"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="px-6 py-3 bg-copper text-white rounded-full text-sm font-semibold hover:bg-copper-light transition-colors disabled:opacity-50"
+              className="px-6 py-3 bg-wine text-white rounded-full text-sm font-semibold hover:bg-wine-light transition-colors disabled:opacity-50"
             >
               {loading ? "..." : "Buscar"}
             </button>
@@ -148,7 +148,7 @@ export default function TrackOrderPage() {
                     {/* Background line */}
                     <div className="absolute top-3 left-0 right-0 h-0.5 bg-gray-200" />
                     <div
-                      className="absolute top-3 left-0 h-0.5 bg-copper transition-all duration-500"
+                      className="absolute top-3 left-0 h-0.5 bg-wine transition-all duration-500"
                       style={{
                         width: `${Math.max(0, (currentStepIndex / (statusSteps.length - 1)) * 100)}%`,
                       }}
@@ -162,13 +162,13 @@ export default function TrackOrderPage() {
                           <div
                             className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
                               isDone
-                                ? "bg-copper text-white"
+                                ? "bg-wine text-white"
                                 : "bg-gray-200 text-gray-400"
                             }`}
                           >
                             {i + 1}
                           </div>
-                          <span className={`text-[9px] mt-1.5 font-medium ${isDone ? "text-copper" : "text-gray-400"}`}>
+                          <span className={`text-[9px] mt-1.5 font-medium ${isDone ? "text-wine" : "text-gray-400"}`}>
                             {step?.label}
                           </span>
                         </div>
@@ -219,7 +219,7 @@ export default function TrackOrderPage() {
 
               {/* Delivery info */}
               <div className="px-6 py-4 flex items-start gap-3">
-                <Truck size={16} className="text-copper shrink-0 mt-0.5" />
+                <Truck size={16} className="text-wine shrink-0 mt-0.5" />
                 <div className="text-sm">
                   <p className="font-medium text-gray-700">Entrega via Uber Flash</p>
                   {order.customerCity && (

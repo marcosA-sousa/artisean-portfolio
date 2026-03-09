@@ -129,7 +129,7 @@ export default function AdminDashboardPage() {
         {/* Daily Views */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
-            <TrendingUp size={16} className="text-copper" />
+            <TrendingUp size={16} className="text-wine" />
             Visualizações por Dia
           </h3>
           {stats.dailyViews.length === 0 ? (
@@ -148,7 +148,7 @@ export default function AdminDashboardPage() {
                   </span>
                   <div className="flex-1 bg-gray-100 rounded-full h-3">
                     <div
-                      className="bg-copper rounded-full h-3 transition-all duration-500"
+                      className="bg-wine rounded-full h-3 transition-all duration-500"
                       style={{
                         width: `${Math.min(
                           100,
@@ -174,7 +174,7 @@ export default function AdminDashboardPage() {
         {/* Top Products */}
         <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
           <h3 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
-            <Package size={16} className="text-copper" />
+            <Package size={16} className="text-wine" />
             Produtos Mais Clicados
           </h3>
           {stats.topProducts.length === 0 ? (
@@ -189,7 +189,7 @@ export default function AdminDashboardPage() {
                   className="flex items-center justify-between py-2 border-b border-gray-50 last:border-0"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xs font-bold text-copper bg-copper/10 w-6 h-6 rounded-full flex items-center justify-center">
+                    <span className="text-xs font-bold text-wine bg-wine/10 w-6 h-6 rounded-full flex items-center justify-center">
                       {i + 1}
                     </span>
                     <span className="text-sm text-gray-700 truncate max-w-50">
@@ -209,7 +209,7 @@ export default function AdminDashboardPage() {
       {/* Recent Orders */}
       <div className="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
         <h3 className="text-sm font-semibold text-gray-700 mb-4 flex items-center gap-2">
-          <ShoppingCart size={16} className="text-copper" />
+          <ShoppingCart size={16} className="text-wine" />
           Pedidos Recentes
         </h3>
         {stats.recentOrders.length === 0 ? (

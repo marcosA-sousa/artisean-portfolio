@@ -1,14 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-copper: #A87B5F;
-  --color-copper-light: #D4A574;
+  --color-wine-light: #8B3A3A;
   --color-peach: #F8C7B1;
   --color-beige: #F5E6D3;
-  --color-cream: #FDF8F3;
-  --color-wine: #5E1208;
-  --color-wine-deep: #3D0B06;
+  --color-cream: #F5F0F0;
+  --color-wine: #6B1A1A;
+  --color-wine-deep: #3B0F0F;
+  --color-wine-accent: #8B2252;
   --color-whatsapp: #25D366;
+  --color-surface: #FBF8F8;
+  --color-surface-warm: #F0E8E8;
+  --color-border: #DDD0D0;
   --font-display: 'Cinzel', Georgia, serif;
   --font-body: 'Montserrat', 'Helvetica Neue', sans-serif;
 }
@@ -21,12 +24,13 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   background: var(--color-cream);
-  color: #1a1a1a;
+  color: #2D2A26;
 }
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--color-cream); }
-::-webkit-scrollbar-thumb { background: var(--color-copper); border-radius: 3px; }
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-wine); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-wine-deep); }
 
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(20px); }
@@ -44,6 +48,11 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
 .animate-fade-in-up {
   animation: fadeInUp 0.6s ease-out both;
 }
@@ -56,16 +65,30 @@ body {
   animation: pulse-ring 2s ease-in-out infinite;
 }
 
+.animate-shimmer {
+  background: linear-gradient(90deg, #f0ede8 25%, #e8e4df 50%, #f0ede8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
 .stagger-children > * {
   animation: fadeInUp 0.5s ease-out both;
 }
 .stagger-children > *:nth-child(1) { animation-delay: 0ms; }
-.stagger-children > *:nth-child(2) { animation-delay: 80ms; }
-.stagger-children > *:nth-child(3) { animation-delay: 160ms; }
-.stagger-children > *:nth-child(4) { animation-delay: 240ms; }
-.stagger-children > *:nth-child(5) { animation-delay: 320ms; }
-.stagger-children > *:nth-child(6) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
 
 .hero-gradient {
   background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.7) 100%);
+}
+
+/* Subtle section divider */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
 }

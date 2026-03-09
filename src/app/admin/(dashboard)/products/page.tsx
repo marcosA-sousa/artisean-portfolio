@@ -108,7 +108,7 @@ function ProductForm({
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
               placeholder="Nome do produto"
             />
           </div>
@@ -124,7 +124,7 @@ function ProductForm({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 required
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
                 placeholder="25.00"
               />
             </div>
@@ -138,7 +138,7 @@ function ProductForm({
                 value={stock}
                 onChange={(e) => setStock(e.target.value)}
                 required
-                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+                className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
                 placeholder="0"
               />
             </div>
@@ -151,7 +151,7 @@ function ProductForm({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper bg-white"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine bg-white"
             >
               <option value="prata">Prata</option>
               <option value="dourado">Dourado</option>
@@ -166,7 +166,7 @@ function ProductForm({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               rows={3}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper resize-none"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine resize-none"
               placeholder="Descrição do produto..."
             />
           </div>
@@ -179,7 +179,7 @@ function ProductForm({
               type="text"
               value={measures}
               onChange={(e) => setMeasures(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+              className="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
               placeholder="Comprimento: 42cm | Pingente: 3×2cm"
             />
           </div>
@@ -203,7 +203,7 @@ function ProductForm({
                 </div>
               ))}
             </div>
-            <label className="flex items-center gap-2 px-4 py-2.5 border border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-copper hover:text-copper transition-colors text-sm text-gray-500">
+            <label className="flex items-center gap-2 px-4 py-2.5 border border-dashed border-gray-300 rounded-lg cursor-pointer hover:border-wine hover:text-wine transition-colors text-sm text-gray-500">
               <Upload size={16} />
               {uploading ? "Enviando..." : "Fazer upload de imagens"}
               <input
@@ -227,7 +227,7 @@ function ProductForm({
             <button
               type="submit"
               disabled={saving}
-              className="flex-1 py-2.5 rounded-lg bg-copper text-white text-sm font-semibold hover:bg-copper-light transition-colors disabled:opacity-50"
+              className="flex-1 py-2.5 rounded-lg bg-wine text-white text-sm font-semibold hover:bg-wine-light transition-colors disabled:opacity-50"
             >
               {saving ? "Salvando..." : product ? "Salvar" : "Criar Produto"}
             </button>
@@ -290,7 +290,7 @@ export default function AdminProductsPage() {
             setEditingProduct(null);
             setFormOpen(true);
           }}
-          className="flex items-center gap-2 px-4 py-2.5 bg-copper text-white rounded-xl text-sm font-semibold hover:bg-copper-light transition-colors shadow-sm"
+          className="flex items-center gap-2 px-4 py-2.5 bg-wine text-white rounded-xl text-sm font-semibold hover:bg-wine-light transition-colors shadow-sm"
         >
           <Plus size={16} />
           Novo Produto
@@ -308,7 +308,7 @@ export default function AdminProductsPage() {
           placeholder="Buscar produtos..."
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-copper/20 focus:border-copper"
+          className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-wine/20 focus:border-wine"
         />
       </div>
 

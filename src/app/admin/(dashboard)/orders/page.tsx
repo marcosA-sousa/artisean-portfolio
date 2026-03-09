@@ -55,7 +55,7 @@ export default function AdminOrdersPage() {
     if (!order.customerPhone) return;
     const phone = order.customerPhone.replace(/\D/g, "");
     const statusLabel = ORDER_STATUSES[order.status]?.label || order.status;
-    const msg = `Olá ${order.customerName || ""}! 👋\n\nSeu pedido #${order.id} na Artisean está com status: *${statusLabel}*\n\nTotal: R$ ${order.total.toFixed(2).replace(".", ",")}\n\nQualquer dúvida, estamos à disposição! ✨`;
+    const msg = `Ola ${order.customerName || ""}!\n\nSeu pedido #${order.id} na Artisean esta com status: *${statusLabel}*\n\nTotal: R$ ${order.total.toFixed(2).replace(".", ",")}\n\nQualquer duvida, estamos a disposicao!`;
     window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
@@ -90,7 +90,7 @@ export default function AdminOrdersPage() {
           onClick={() => setStatusFilter("all")}
           className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
             statusFilter === "all"
-              ? "bg-copper text-white"
+              ? "bg-wine text-white"
               : "bg-gray-100 text-gray-500 hover:bg-gray-200"
           }`}
         >
@@ -102,7 +102,7 @@ export default function AdminOrdersPage() {
             onClick={() => setStatusFilter(key)}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
               statusFilter === key
-                ? "bg-copper text-white"
+                ? "bg-wine text-white"
                 : `${color} hover:opacity-80`
             }`}
           >
@@ -131,8 +131,8 @@ export default function AdminOrdersPage() {
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-copper/10 flex items-center justify-center">
-                      <Package size={14} className="text-copper" />
+                    <div className="w-8 h-8 rounded-full bg-wine/10 flex items-center justify-center">
+                      <Package size={14} className="text-wine" />
                     </div>
                     <div>
                       <span className="text-sm font-semibold text-gray-800">
@@ -218,7 +218,7 @@ export default function AdminOrdersPage() {
                       className={`px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wide transition-all
                         ${
                           order.status === key
-                            ? "bg-copper text-white cursor-default"
+                            ? "bg-wine text-white cursor-default"
                             : "bg-gray-100 text-gray-500 hover:bg-gray-200"
                         }`}
                     >
