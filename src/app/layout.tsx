@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   title: "Artisean",
   description:
     "Descubra a elegância das pérolas e o brilho de peças feitas à mão. Joias artesanais com amor e exclusividade.",
+  icons: {
+    icon: "/assets/star-icon.png",
+  },
   openGraph: {
     title: "Artisean",
     description: "Descubra a elegância das pérolas e o brilho de peças feitas à mão.",
