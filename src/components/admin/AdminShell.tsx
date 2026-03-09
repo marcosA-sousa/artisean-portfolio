@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -23,16 +23,35 @@ interface AdminShellProps {
 }
 
 const navItems = [
-  { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
-  { href: "/admin/products", icon: Package, label: "Produtos" },
-  { href: "/admin/orders", icon: ShoppingCart, label: "Pedidos" },
-  { href: "/admin/coupons", icon: Tag, label: "Cupons" },
-  { href: "/admin/analytics", icon: BarChart3, label: "Analytics" },
+  { href: "/admin", icon: LayoutDashboard, label: "Dashboard", badgeKey: null },
+  { href: "/admin/products", icon: Package, label: "Produtos", badgeKey: "lowStock" as const },
+  { href: "/admin/orders", icon: ShoppingCart, label: "Pedidos", badgeKey: "pendingOrders" as const },
+  { href: "/admin/coupons", icon: Tag, label: "Cupons", badgeKey: null },
+  { href: "/admin/analytics", icon: BarChart3, label: "Analytics", badgeKey: null },
 ];
 
 export default function AdminShell({ user, children }: AdminShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const pathname = usePathname();
+  const [badges, setBadges] = useState<{ pendingOrders: number; lowStock: number }>({ pendingOrders: 0, lowStock: 0 });
+
+  const loadBadges = useCallback(() => {
+    fetch("/api/analytics?days=1")
+      .then((r) => r.json())
+      .then((data) => {
+        setBadges({
+          pendingOrders: data.pendingOrdersCount || 0,
+          lowStock: data.lowStockProducts?.length || 0,
+        });
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    loadBadges();
+    const interval = setInterval(loadBadges, 60000);
+    return () => clearInterval(interval);
+  }, [loadBadges]);
 
   return (
     <div className="min-h-screen bg-gray-50 flex">
@@ -88,7 +107,12 @@ export default function AdminShell({ user, children }: AdminShellProps) {
                 >
                   <item.icon size={18} />
                   {item.label}
-                  {isActive && (
+                  {item.badgeKey && badges[item.badgeKey] > 0 && (
+                    <span className="ml-auto bg-red-500 text-white text-[9px] font-bold w-5 h-5 rounded-full flex items-center justify-center">
+                      {badges[item.badgeKey]}
+                    </span>
+                  )}
+                  {!item.badgeKey && isActive && (
                     <ChevronRight size={14} className="ml-auto" />
                   )}
                 </Link>

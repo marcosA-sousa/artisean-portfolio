@@ -69,6 +69,19 @@ export interface DashboardStats {
   recentOrders: Order[];
   dailyViews: { date: string; views: number }[];
   topProducts: { name: string; clicks: number }[];
+  totalAddToCart: number;
+  totalCheckouts: number;
+  averageTicket: number;
+  prevPageViews: number;
+  prevProductClicks: number;
+  prevWhatsappClicks: number;
+  prevOrders: number;
+  prevRevenue: number;
+  lowStockProducts: { id: number; name: string; stock: number }[];
+  pendingOrdersCount: number;
+  dailyRevenue: { date: string; revenue: number }[];
+  ordersByStatus: { status: string; count: number }[];
+  categoryDistribution: { category: string; count: number }[];
 }
 
 export const ORDER_STATUSES: Record<string, { label: string; color: string }> = {

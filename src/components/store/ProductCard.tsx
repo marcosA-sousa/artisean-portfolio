@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ShoppingBag, Heart } from "lucide-react";
+import { ShoppingBag, Heart, Check } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useCartStore } from "@/store/cart";
 import { formatPrice } from "@/lib/utils";
@@ -15,8 +15,8 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onTrack }: ProductCardProps) {
   const addItem = useCartStore((s) => s.addItem);
-  const setOpen = useCartStore((s) => s.setOpen);
   const [wishlisted, setWishlisted] = useState(false);
+  const [added, setAdded] = useState(false);
 
   useEffect(() => {
     const wishlist = JSON.parse(localStorage.getItem("artisean-wishlist") || "[]");
@@ -28,7 +28,8 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
     e.stopPropagation();
     if (product.stock <= 0) return;
     addItem(product);
-    setOpen(true);
+    setAdded(true);
+    setTimeout(() => setAdded(false), 1500);
     onTrack?.("add_to_cart", product.id);
   };
 
@@ -123,13 +124,20 @@ export default function ProductCard({ product, onTrack }: ProductCardProps) {
         <button
           onClick={handleAddToCart}
           disabled={outOfStock}
-          className="w-full flex items-center justify-center gap-2 bg-wine-deep text-white
+          className={`w-full flex items-center justify-center gap-2 text-white
             py-2.5 rounded-xl text-xs font-semibold uppercase tracking-wider
-            hover:bg-wine transition-all duration-300 shadow-md shadow-wine-deep/20
-            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-wine-deep"
+            transition-all duration-300 shadow-md shadow-wine-deep/20
+            disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-wine-deep ${
+              added ? "bg-emerald-600 hover:bg-emerald-600" : "bg-wine-deep hover:bg-wine"
+            }`}
         >
-          <ShoppingBag size={14} />
-          {outOfStock ? "Esgotado" : "Comprar"}
+          {outOfStock ? (
+            <><ShoppingBag size={14} /> Esgotado</>
+          ) : added ? (
+            <><Check size={14} /> Adicionado!</>
+          ) : (
+            <><ShoppingBag size={14} /> Comprar</>
+          )}
         </button>
       </div>
     </Link>

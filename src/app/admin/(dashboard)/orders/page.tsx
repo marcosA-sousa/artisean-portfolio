@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
-import { ShoppingCart, Package, MessageCircle, Filter } from "lucide-react";
+import { ShoppingCart, Package, MessageCircle, Filter, Download } from "lucide-react";
 import { ORDER_STATUSES } from "@/types";
 
 interface OrderItem {
@@ -59,6 +59,32 @@ export default function AdminOrdersPage() {
     window.open(`https://wa.me/55${phone}?text=${encodeURIComponent(msg)}`, "_blank");
   };
 
+  const exportCSV = () => {
+    if (orders.length === 0) return;
+    const header = ["Pedido","Data","Cliente","Telefone","Cidade","Bairro","Itens","Cupom","Desconto","Total","Status"];
+    const rows = orders.map((o) => [
+      o.id,
+      new Date(o.createdAt).toLocaleDateString("pt-BR"),
+      o.customerName || "",
+      o.customerPhone || "",
+      o.customerCity || "",
+      o.customerNeighborhood || "",
+      o.items.map((it) => `${it.quantity}x ${it.product?.name || "Removido"}`).join(" | "),
+      o.coupon || "",
+      o.discount.toFixed(2),
+      o.total.toFixed(2),
+      ORDER_STATUSES[o.status]?.label || o.status,
+    ]);
+    const csv = [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pedidos-artisean-${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   if (loading) {
     return (
       <div className="space-y-4">
@@ -81,6 +107,14 @@ export default function AdminOrdersPage() {
             {orders.length} pedidos encontrados
           </p>
         </div>
+        <button
+          onClick={exportCSV}
+          disabled={orders.length === 0}
+          className="flex items-center gap-2 px-4 py-2 bg-wine-deep text-white text-sm font-semibold rounded-xl hover:bg-wine transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <Download size={16} />
+          Exportar CSV
+        </button>
       </div>
 
       {/* Status Filter */}

@@ -1,18 +1,64 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ShoppingBag, Menu, X, Search } from "lucide-react";
+import { ShoppingBag, Menu, X, Copy, Check } from "lucide-react";
 import { useCartStore } from "@/store/cart";
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const count = useCartStore((s) => s.getCount());
   const setCartOpen = useCartStore((s) => s.setOpen);
+  const [coupon, setCoupon] = useState<{ code: string; discount: number } | null>(null);
+  const [copied, setCopied] = useState(false);
+  const [bannerDismissed, setBannerDismissed] = useState(false);
+
+  useEffect(() => {
+    const dismissed = sessionStorage.getItem("artisean-banner-dismissed");
+    if (dismissed) {
+      setBannerDismissed(true);
+      return;
+    }
+    fetch("/api/coupons?code=PRIMEIRA10")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.valid) setCoupon({ code: data.code, discount: data.discount });
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleCopyCoupon = () => {
+    if (!coupon) return;
+    navigator.clipboard.writeText(coupon.code);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const dismissBanner = () => {
+    setBannerDismissed(true);
+    sessionStorage.setItem("artisean-banner-dismissed", "1");
+  };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-lg border-b border-wine/10 shadow-[0_1px_4px_rgba(59,15,15,0.06)]">
+    <header className="fixed top-0 left-0 w-full z-50">
+      {/* Coupon Banner */}
+      {coupon && !bannerDismissed && (
+        <div className="bg-wine-deep text-white text-center py-1.5 px-4 text-xs font-medium tracking-wide relative">
+          <span className="opacity-90">
+            Use <button onClick={handleCopyCoupon} className="font-bold underline underline-offset-2 cursor-pointer hover:text-peach transition-colors">{coupon.code}</button> e ganhe <span className="font-bold">{coupon.discount}% OFF</span>
+          </span>
+          <button onClick={handleCopyCoupon} className="ml-2 inline-flex items-center gap-1 text-[10px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded-full transition-colors">
+            {copied ? <><Check size={10} /> Copiado!</> : <><Copy size={10} /> Copiar</>}
+          </button>
+          <button onClick={dismissBanner} className="absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:bg-white/10 rounded-full transition-colors">
+            <X size={12} />
+          </button>
+        </div>
+      )}
+
+      {/* Main Header */}
+      <div className="bg-surface/95 backdrop-blur-lg border-b border-wine/10 shadow-[0_1px_4px_rgba(59,15,15,0.06)]">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
@@ -86,6 +132,7 @@ export default function Header() {
           </nav>
         </>
       )}
+      </div>
     </header>
   );
 }
