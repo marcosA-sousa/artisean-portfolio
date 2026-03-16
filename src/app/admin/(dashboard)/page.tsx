@@ -7,7 +7,6 @@ import {
   DollarSign,
   Eye,
   MousePointer,
-  MessageCircle,
   ArrowUpRight,
   ArrowDownRight,
   AlertTriangle,
@@ -78,9 +77,8 @@ function StatCard({
         </div>
         {change !== undefined && change !== 0 && (
           <span
-            className={`flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full ${
-              change >= 0 ? "text-emerald-700 bg-emerald-50" : "text-red-600 bg-red-50"
-            }`}
+            className={`flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-full ${change >= 0 ? "text-emerald-700 bg-emerald-50" : "text-red-600 bg-red-50"
+              }`}
           >
             {change >= 0 ? <ArrowUpRight size={12} /> : <ArrowDownRight size={12} />}
             {Math.abs(change)}%
@@ -404,9 +402,8 @@ export default function AdminDashboardPage() {
                 <div key={p.id} className="flex items-center justify-between py-2 px-3 rounded-lg bg-gray-50 hover:bg-orange-50 transition-colors">
                   <span className="text-sm text-gray-700 truncate max-w-[200px]">{p.name}</span>
                   <span
-                    className={`text-xs font-bold px-2 py-0.5 rounded-full ${
-                      p.stock <= 0 ? "bg-red-100 text-red-600" : "bg-orange-100 text-orange-600"
-                    }`}
+                    className={`text-xs font-bold px-2 py-0.5 rounded-full ${p.stock <= 0 ? "bg-red-100 text-red-600" : "bg-orange-100 text-orange-600"
+                      }`}
                   >
                     {p.stock <= 0 ? "Esgotado" : `${p.stock} un.`}
                   </span>

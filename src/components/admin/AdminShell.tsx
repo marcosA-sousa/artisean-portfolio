@@ -8,7 +8,6 @@ import {
   Package,
   BarChart3,
   ShoppingCart,
-  Settings,
   LogOut,
   Menu,
   X,
@@ -44,7 +43,7 @@ export default function AdminShell({ user, children }: AdminShellProps) {
           lowStock: data.lowStockProducts?.length || 0,
         });
       })
-      .catch(() => {});
+      .catch(() => { });
   }, []);
 
   useEffect(() => {
@@ -99,10 +98,9 @@ export default function AdminShell({ user, children }: AdminShellProps) {
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
-                    ${
-                      isActive
-                        ? "bg-wine/10 text-wine"
-                        : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
+                    ${isActive
+                      ? "bg-wine/10 text-wine"
+                      : "text-gray-500 hover:bg-gray-50 hover:text-gray-700"
                     }`}
                 >
                   <item.icon size={18} />

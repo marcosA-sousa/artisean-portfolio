@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ShoppingBag,
   Heart,
   Share2,
@@ -55,7 +54,7 @@ export default function ProductDetail({ product, related }: Props) {
         productId: product.id,
         page: `/products/${product.slug}`,
       }),
-    }).catch(() => {});
+    }).catch(() => { });
 
     // Check wishlist
     const wishlist = JSON.parse(localStorage.getItem("artisean-wishlist") || "[]");
@@ -73,7 +72,7 @@ export default function ProductDetail({ product, related }: Props) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ type: "add_to_cart", productId: product.id }),
-    }).catch(() => {});
+    }).catch(() => { });
   };
 
   const toggleWishlist = () => {
@@ -144,9 +143,8 @@ export default function ProductDetail({ product, related }: Props) {
                   src={product.images[selectedImage] || "/placeholder.jpg"}
                   alt={product.name}
                   fill
-                  className={`object-cover transition-transform duration-200 ${
-                    zoomPos ? "scale-[2]" : "scale-100"
-                  }`}
+                  className={`object-cover transition-transform duration-200 ${zoomPos ? "scale-[2]" : "scale-100"
+                    }`}
                   style={
                     zoomPos
                       ? { transformOrigin: `${zoomPos.x}% ${zoomPos.y}%` }
@@ -211,11 +209,10 @@ export default function ProductDetail({ product, related }: Props) {
                     <button
                       key={i}
                       onClick={() => setSelectedImage(i)}
-                      className={`relative w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${
-                        selectedImage === i
+                      className={`relative w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden shrink-0 border-2 transition-all ${selectedImage === i
                           ? "border-wine shadow-md"
                           : "border-gray-200 hover:border-wine/50"
-                      }`}
+                        }`}
                     >
                       <Image src={img} alt="" fill className="object-cover" sizes="80px" />
                     </button>
@@ -315,11 +312,10 @@ export default function ProductDetail({ product, related }: Props) {
 
                   <button
                     onClick={toggleWishlist}
-                    className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${
-                      wishlisted
+                    className={`w-12 h-12 rounded-full border flex items-center justify-center transition-all duration-300 ${wishlisted
                         ? "bg-red-50 border-red-200 text-red-500"
                         : "border-gray-200 text-gray-400 hover:border-red-200 hover:text-red-400"
-                    }`}
+                      }`}
                     title={wishlisted ? "Remover dos favoritos" : "Adicionar aos favoritos"}
                   >
                     <Heart size={18} fill={wishlisted ? "currentColor" : "none"} />
@@ -423,9 +419,8 @@ export default function ProductDetail({ product, related }: Props) {
                 <button
                   key={i}
                   onClick={(e) => { e.stopPropagation(); setSelectedImage(i); }}
-                  className={`relative w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${
-                    selectedImage === i ? "border-white" : "border-white/30 hover:border-white/60"
-                  }`}
+                  className={`relative w-12 h-12 rounded-lg overflow-hidden border-2 transition-all ${selectedImage === i ? "border-white" : "border-white/30 hover:border-white/60"
+                    }`}
                 >
                   <Image src={img} alt="" fill className="object-cover" sizes="48px" />
                 </button>

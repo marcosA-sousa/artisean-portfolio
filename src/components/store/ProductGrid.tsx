@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { Search, SlidersHorizontal, ChevronDown } from "lucide-react";
+import { Search, ChevronDown } from "lucide-react";
 import ProductCard from "./ProductCard";
 import type { Product } from "@/types";
 
@@ -10,7 +10,6 @@ export default function ProductGrid() {
   const [filter, setFilter] = useState("todos");
   const [search, setSearch] = useState("");
   const [sort, setSort] = useState("newest");
-  const [showFilters, setShowFilters] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -104,10 +103,9 @@ export default function ProductGrid() {
             key={cat}
             onClick={() => setFilter(cat)}
             className={`px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-wider transition-all duration-300
-              ${
-                filter === cat
-                  ? "bg-wine-deep text-white shadow-md shadow-wine-deep/20"
-                  : "bg-surface text-gray-500 border border-wine/10 hover:border-wine/40 hover:text-wine hover:shadow-sm"
+              ${filter === cat
+                ? "bg-wine-deep text-white shadow-md shadow-wine-deep/20"
+                : "bg-surface text-gray-500 border border-wine/10 hover:border-wine/40 hover:text-wine hover:shadow-sm"
               }`}
           >
             {cat === "todos" ? "Todos" : cat.charAt(0).toUpperCase() + cat.slice(1)}

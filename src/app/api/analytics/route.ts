@@ -106,7 +106,6 @@ export async function GET(req: NextRequest) {
       prevPageViewsCount,
       prevProductClicksCount,
       prevWhatsappClicksCount,
-      prevOrdersCount,
       prevRevenueResult,
       lowStockProducts,
       pendingOrdersCount,
@@ -157,9 +156,6 @@ export async function GET(req: NextRequest) {
       }),
       prisma.analyticsEvent.count({
         where: { type: "whatsapp_click", createdAt: { gte: prevSince, lt: since } },
-      }),
-      prisma.order.count({
-        where: { createdAt: { gte: prevSince, lt: since } },
       }),
       prisma.order.aggregate({
         _sum: { total: true },

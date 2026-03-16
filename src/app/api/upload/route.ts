@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { writeFile, mkdir, stat } from "fs/promises";
 import path from "path";
 import { auth } from "@/lib/auth";
@@ -20,8 +20,9 @@ export async function POST(req: NextRequest) {
     // Verificar autenticação
     const session = await auth();
     if (!session?.user) {
+      const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
       logger.warn("Tentativa de upload sem autenticação", {
-        ip: req.ip || "unknown",
+        ip,
       });
       throw new AuthenticationError("Você deve estar autenticado para fazer upload");
     }
@@ -86,7 +87,8 @@ export async function POST(req: NextRequest) {
       });
 
       // Tratamento específico para erros de filesystem
-      if (error.code === "ENOSPC") {
+      const nodeError = error as NodeJS.ErrnoException;
+      if (nodeError.code === "ENOSPC") {
         return errorResponse(
           new FileError("Espaço em disco insuficiente", {
             code: "DISK_FULL",
@@ -95,7 +97,7 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      if (error.code === "EACCES") {
+      if (nodeError.code === "EACCES") {
         return errorResponse(
           new FileError("Permissão negada ao salvar arquivo", {
             code: "PERMISSION_DENIED",

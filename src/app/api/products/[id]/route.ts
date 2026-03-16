@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { slugify } from "@/lib/utils";
@@ -10,7 +10,6 @@ import {
   DatabaseError
 } from "@/lib/errors";
 import { errorResponse, successResponse } from "@/lib/api-response";
-import { validate, ValidationSchema } from "@/lib/validation";
 
 /**
  * GET /api/products/[id]

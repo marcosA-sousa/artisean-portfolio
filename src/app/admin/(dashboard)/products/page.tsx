@@ -60,7 +60,7 @@ function ProductForm({
         if (data.data?.url) {
           newImages.push(data.data.url);
         }
-      } catch (error) {
+      } catch {
         uploadErrors.push(`${file.name}: Erro de conexão`);
       }
     }
@@ -396,10 +396,10 @@ export default function AdminProductsPage() {
                     </td>
                     <td className="py-3 px-4 text-center hidden md:table-cell">
                       <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${product.stock <= 0
-                          ? "bg-red-100 text-red-600"
-                          : product.stock <= 5
-                            ? "bg-orange-100 text-orange-600"
-                            : "bg-green-100 text-green-600"
+                        ? "bg-red-100 text-red-600"
+                        : product.stock <= 5
+                          ? "bg-orange-100 text-orange-600"
+                          : "bg-green-100 text-green-600"
                         }`}>
                         {product.stock}
                       </span>
