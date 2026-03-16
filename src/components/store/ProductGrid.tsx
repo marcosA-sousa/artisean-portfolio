@@ -15,8 +15,8 @@ export default function ProductGrid() {
   useEffect(() => {
     fetch("/api/products")
       .then((r) => r.json())
-      .then((data) => {
-        setProducts(data);
+      .then((response) => {
+        setProducts(response.data || []);
         setLoading(false);
       })
       .catch(() => setLoading(false));

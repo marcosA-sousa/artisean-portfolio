@@ -276,8 +276,8 @@ export default function AdminProductsPage() {
 
   const loadProducts = useCallback(async () => {
     const res = await fetch("/api/products?all=true");
-    const data = await res.json();
-    setProducts(data);
+    const response = await res.json();
+    setProducts(response.data || []);
     setLoading(false);
   }, []);
 

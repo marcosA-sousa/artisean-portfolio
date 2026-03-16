@@ -22,8 +22,9 @@ export default function Header() {
     }
     fetch("/api/coupons?code=PRIMEIRA10")
       .then((r) => r.json())
-      .then((data) => {
-        if (data.valid) setCoupon({ code: data.code, discount: data.discount });
+      .then((response) => {
+        const couponData = response.data;
+        if (couponData && couponData.active) setCoupon({ code: couponData.code, discount: couponData.discount });
       })
       .catch(() => {});
   }, []);

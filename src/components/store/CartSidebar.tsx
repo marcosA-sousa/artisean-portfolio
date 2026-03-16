@@ -35,14 +35,15 @@ export default function CartSidebar() {
 
     try {
       const res = await fetch(`/api/coupons?code=${encodeURIComponent(code)}`);
-      const data = await res.json();
+      const response = await res.json();
+      const couponData = response.data;
 
-      if (data.valid) {
-        const discountAmount = subtotal * (data.discount / 100);
+      if (couponData && couponData.active) {
+        const discountAmount = subtotal * (couponData.discount / 100);
         setDiscount(discountAmount, code);
         setCouponError("");
       } else {
-        setCouponError(data.error || "Cupom inválido");
+        setCouponError(couponData ? "Cupom expirado ou inativo" : "Cupom inválido");
         setDiscount(0, "");
       }
     } catch {
@@ -71,8 +72,8 @@ export default function CartSidebar() {
           customerName: customerName.trim(),
         }),
       });
-      const data = await res.json();
-      orderId = data.id || 0;
+      const response = await res.json();
+      orderId = response.data?.id || 0;
     } catch {
       // Continue to WhatsApp even if save fails
     }

@@ -95,8 +95,8 @@ export default function AdminAnalyticsPage() {
     setRefreshing(true);
     fetch(`/api/analytics?days=${days}`)
       .then((r) => r.json())
-      .then((data) => {
-        setStats(data);
+      .then((response) => {
+        setStats(response.data);
         setLoading(false);
         setRefreshing(false);
       })

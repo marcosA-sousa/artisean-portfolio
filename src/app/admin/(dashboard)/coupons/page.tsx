@@ -149,8 +149,8 @@ export default function AdminCouponsPage() {
 
   const loadCoupons = useCallback(async () => {
     const res = await fetch("/api/coupons");
-    const data = await res.json();
-    setCoupons(data);
+    const response = await res.json();
+    setCoupons(response.data || []);
     setLoading(false);
   }, []);
 

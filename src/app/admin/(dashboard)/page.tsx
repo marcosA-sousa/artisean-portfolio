@@ -115,8 +115,8 @@ export default function AdminDashboardPage() {
     setRefreshing(true);
     fetch("/api/analytics?days=30")
       .then((r) => r.json())
-      .then((data) => {
-        setStats(data);
+      .then((response) => {
+        setStats(response.data);
         setLoading(false);
         setRefreshing(false);
         setLastUpdated(new Date());
