@@ -258,23 +258,50 @@ export async function POST(req: NextRequest) {
     return errorResponse("Erro desconhecido ao criar pedido");
   }
 }
-if (!session?.user) {
-  return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
-}
 
-const body = await req.json();
-const { id, status } = body;
+/**
+ * PUT /api/orders
+ * Atualiza status do pedido (admin apenas)
+ */
+export async function PUT(req: NextRequest) {
+  try {
+    const session = await auth();
+    if (!session?.user) {
+      throw new AuthenticationError();
+    }
 
-const validStatuses = ["pending", "confirmed", "paid", "shipped", "delivered", "cancelled"];
-if (!validStatuses.includes(status)) {
-  return NextResponse.json({ error: "Status inválido" }, { status: 400 });
-}
+    const body = await req.json();
+    const { id, status } = body;
 
-const order = await prisma.order.update({
-  where: { id: parseInt(id) },
-  data: { status },
-  include: { items: { include: { product: true } } },
-});
+    if (!id || !status) {
+      throw new ValidationError("ID e status são obrigatórios");
+    }
 
-return NextResponse.json(order);
+    const validStatuses = ["pending", "confirmed", "paid", "shipped", "delivered", "cancelled"];
+    if (!validStatuses.includes(status)) {
+      throw new ValidationError("Status inválido");
+    }
+
+    logger.info("Atualizando status do pedido", { orderId: id, status });
+
+    const order = await prisma.order.update({
+      where: { id: parseInt(id) },
+      data: { status },
+      include: { items: { include: { product: true } } },
+    });
+
+    return successResponse(order);
+  } catch (error) {
+    if (error instanceof AuthenticationError || error instanceof ValidationError) {
+      return errorResponse(error);
+    }
+    if (error instanceof Error) {
+      logger.error("Erro ao atualizar pedido", { message: error.message });
+      if (error.name === "PrismaClientKnownRequestError") {
+        return errorResponse(new DatabaseError("Erro ao atualizar pedido"));
+      }
+      return errorResponse(error);
+    }
+    return errorResponse("Erro desconhecido ao atualizar pedido");
+  }
 }
