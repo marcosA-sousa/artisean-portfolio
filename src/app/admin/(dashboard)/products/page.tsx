@@ -40,22 +40,42 @@ function ProductForm({
 
     setUploading(true);
     const newImages = [...images];
+    const uploadErrors: string[] = [];
 
     for (let i = 0; i < files.length; i++) {
+      const file = files[i];
       const formData = new FormData();
-      formData.append("file", files[i]);
+      formData.append("file", file);
 
       try {
         const res = await fetch("/api/upload", { method: "POST", body: formData });
         const data = await res.json();
-        if (data.url) newImages.push(data.url);
-      } catch {
-        alert("Erro ao fazer upload");
+
+        if (!res.ok) {
+          const errorMsg = data.error?.message || data.error || "Erro desconhecido";
+          uploadErrors.push(`${file.name}: ${errorMsg}`);
+          continue;
+        }
+
+        if (data.data?.url) {
+          newImages.push(data.data.url);
+        }
+      } catch (error) {
+        uploadErrors.push(`${file.name}: Erro de conexão`);
       }
     }
 
-    setImages(newImages);
+    if (uploadErrors.length > 0) {
+      alert(`Erro ao fazer upload:\n\n${uploadErrors.join("\n")}`);
+    }
+
+    if (newImages.length > images.length) {
+      setImages(newImages);
+    }
+
     setUploading(false);
+    // Reset input
+    e.target.value = "";
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -73,17 +93,26 @@ function ProductForm({
         body: JSON.stringify(body),
       });
 
-      if (res.ok) {
-        onSaved();
-        onClose();
-      } else {
-        const data = await res.json();
-        alert(data.error || "Erro ao salvar");
+      const data = await res.json();
+
+      if (!res.ok) {
+        const errorMsg =
+          data.error?.message ||
+          data.error ||
+          data.errors?.message ||
+          "Erro ao salvar produto";
+        alert(`Erro: ${errorMsg}`);
+        setSaving(false);
+        return;
       }
-    } catch {
-      alert("Erro de conexão");
+
+      onSaved();
+      onClose();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : "Erro de conexão";
+      alert(`Erro de conexão: ${message}`);
+      setSaving(false);
     }
-    setSaving(false);
   };
 
   return (
@@ -366,13 +395,12 @@ export default function AdminProductsPage() {
                       R$ {product.price.toFixed(2).replace(".", ",")}
                     </td>
                     <td className="py-3 px-4 text-center hidden md:table-cell">
-                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${
-                        product.stock <= 0
+                      <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${product.stock <= 0
                           ? "bg-red-100 text-red-600"
                           : product.stock <= 5
-                          ? "bg-orange-100 text-orange-600"
-                          : "bg-green-100 text-green-600"
-                      }`}>
+                            ? "bg-orange-100 text-orange-600"
+                            : "bg-green-100 text-green-600"
+                        }`}>
                         {product.stock}
                       </span>
                     </td>
