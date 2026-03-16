@@ -1,6 +1,7 @@
 import { NextRequest } from "next/server";
 import { writeFile, mkdir, stat } from "fs/promises";
 import path from "path";
+import { put } from "@vercel/blob";
 import { auth } from "@/lib/auth";
 import { logger, AuthenticationError, FileError } from "@/lib/errors";
 import { errorResponse, successResponse } from "@/lib/api-response";
@@ -8,6 +9,7 @@ import { validateImageFile, generateUniqueFilename } from "@/lib/validation";
 
 const MAX_FILE_SIZE_MB = 5;
 const UPLOAD_DIR_NAME = "uploads";
+const IS_VERCEL = !!process.env.VERCEL;
 
 /**
  * POST /api/upload
@@ -27,7 +29,7 @@ export async function POST(req: NextRequest) {
       throw new AuthenticationError("Você deve estar autenticado para fazer upload");
     }
 
-    logger.info("Upload iniciado", { user: session.user.email });
+    logger.info("Upload iniciado", { user: session.user.email, environment: IS_VERCEL ? "production" : "development" });
 
     // Obter arquivo do FormData
     const formData = await req.formData();
@@ -53,26 +55,52 @@ export async function POST(req: NextRequest) {
 
     // Gerar nome seguro e único
     const filename = generateUniqueFilename(file.name);
-    const uploadDir = path.join(process.cwd(), "public", UPLOAD_DIR_NAME);
 
-    // Criar diretório se não existir
-    try {
-      await stat(uploadDir);
-    } catch {
-      await mkdir(uploadDir, { recursive: true });
-      logger.info("Diretório de upload criado:", { path: uploadDir });
+    let url: string;
+
+    if (IS_VERCEL) {
+      // Usar Vercel Blob Storage em produção
+      if (!process.env.BLOB_READ_WRITE_TOKEN) {
+        throw new FileError("Serviço de armazenamento não configurado", {
+          code: "STORAGE_NOT_CONFIGURED",
+        });
+      }
+
+      const blobFileName = `${UPLOAD_DIR_NAME}/${filename}`;
+      const blob = await put(blobFileName, buffer, {
+        contentType: file.type,
+        access: "public",
+      });
+
+      url = blob.url;
+      logger.info("Arquivo salvo em Blob Storage", {
+        filename,
+        url,
+        size: buffer.length,
+      });
+    } else {
+      // Usar filesystem localmente (desenvolvimento)
+      const uploadDir = path.join(process.cwd(), "public", UPLOAD_DIR_NAME);
+
+      // Criar diretório se não existir
+      try {
+        await stat(uploadDir);
+      } catch {
+        await mkdir(uploadDir, { recursive: true });
+        logger.info("Diretório de upload criado:", { path: uploadDir });
+      }
+
+      // Salvar arquivo
+      const filepath = path.join(uploadDir, filename);
+      await writeFile(filepath, buffer);
+
+      url = `/${UPLOAD_DIR_NAME}/${filename}`;
+      logger.info("Arquivo salvo no filesystem local", {
+        filename,
+        url,
+        size: buffer.length,
+      });
     }
-
-    // Salvar arquivo
-    const filepath = path.join(uploadDir, filename);
-    await writeFile(filepath, buffer);
-
-    const url = `/${UPLOAD_DIR_NAME}/${filename}`;
-    logger.info("Arquivo salvo com sucesso", {
-      filename,
-      url,
-      size: buffer.length,
-    });
 
     return successResponse({ url }, 201);
   } catch (error) {
@@ -87,23 +115,25 @@ export async function POST(req: NextRequest) {
       });
 
       // Tratamento específico para erros de filesystem
-      const nodeError = error as NodeJS.ErrnoException;
-      if (nodeError.code === "ENOSPC") {
-        return errorResponse(
-          new FileError("Espaço em disco insuficiente", {
-            code: "DISK_FULL",
-          }),
-          507
-        );
-      }
+      if (!IS_VERCEL) {
+        const nodeError = error as NodeJS.ErrnoException;
+        if (nodeError.code === "ENOSPC") {
+          return errorResponse(
+            new FileError("Espaço em disco insuficiente", {
+              code: "DISK_FULL",
+            }),
+            507
+          );
+        }
 
-      if (nodeError.code === "EACCES") {
-        return errorResponse(
-          new FileError("Permissão negada ao salvar arquivo", {
-            code: "PERMISSION_DENIED",
-          }),
-          403
-        );
+        if (nodeError.code === "EACCES") {
+          return errorResponse(
+            new FileError("Permissão negada ao salvar arquivo", {
+              code: "PERMISSION_DENIED",
+            }),
+            403
+          );
+        }
       }
 
       return errorResponse(error, 500);
