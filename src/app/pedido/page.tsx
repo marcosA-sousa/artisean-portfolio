@@ -50,8 +50,8 @@ export default function TrackOrderPage() {
         setLoading(false);
         return;
       }
-      const data = await res.json();
-      setOrder(data);
+      const response = await res.json();
+      setOrder(response.data);
     } catch {
       setError("Erro ao buscar pedido. Tente novamente.");
     }

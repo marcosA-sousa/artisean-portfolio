@@ -114,14 +114,25 @@ export default function AdminDashboardPage() {
   const loadStats = useCallback(() => {
     setRefreshing(true);
     fetch("/api/analytics?days=30")
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) {
+          throw new Error(`API erro: ${r.status}`);
+        }
+        return r.json();
+      })
       .then((response) => {
-        setStats(response.data);
+        if (response.success && response.data) {
+          setStats(response.data);
+        } else {
+          console.error("Resposta inválida:", response);
+          setStats(null);
+        }
         setLoading(false);
         setRefreshing(false);
         setLastUpdated(new Date());
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error("Erro ao carregar analytics:", error);
         setLoading(false);
         setRefreshing(false);
       });

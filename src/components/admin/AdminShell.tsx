@@ -37,7 +37,8 @@ export default function AdminShell({ user, children }: AdminShellProps) {
   const loadBadges = useCallback(() => {
     fetch("/api/analytics?days=1")
       .then((r) => r.json())
-      .then((data) => {
+      .then((response) => {
+        const data = response.data || {};
         setBadges({
           pendingOrders: data.pendingOrdersCount || 0,
           lowStock: data.lowStockProducts?.length || 0,

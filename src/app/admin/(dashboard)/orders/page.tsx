@@ -33,8 +33,8 @@ export default function AdminOrdersPage() {
   const loadOrders = useCallback(async () => {
     const url = `/api/orders${statusFilter !== "all" ? `?status=${statusFilter}` : ""}`;
     const res = await fetch(url);
-    const data = await res.json();
-    setOrders(data);
+    const response = await res.json();
+    setOrders(response.data || []);
     setLoading(false);
   }, [statusFilter]);
 
