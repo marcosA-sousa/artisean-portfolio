@@ -246,50 +246,37 @@ export async function GET(req: NextRequest) {
     });
 
     return successResponse({
-      period: {
-        days,
-        from: since.toISOString(),
-        to: new Date().toISOString(),
-      },
-      summary: {
-        totalProducts,
-        totalOrders,
-        totalRevenue: Math.round((revenueResult._sum.total || 0) * 100) / 100,
-        totalPageViews: pageViews,
-        totalProductClicks: productClicks,
-        totalWhatsappClicks: whatsappClicks,
-        totalAddToCart: addToCartCount,
-        totalCheckouts: checkoutCount,
-        averageTicket: Math.round(averageTicket * 100) / 100,
-        conversionRate: Math.round(conversionRate * 100) / 100,
-        pendingOrdersCount,
-      },
-      trends: {
-        pageViewsChange: pageViews - prevPageViewsCount,
-        productClicksChange: productClicks - prevProductClicksCount,
-        whatsappClicksChange: whatsappClicks - prevWhatsappClicksCount,
-        ordersChange: (revenueResult._sum.total || 0) - (prevRevenueResult._sum.total || 0),
-      },
-      charts: {
-        dailyViews,
-        dailyRevenue,
-        topProducts,
-        ordersByStatus,
-        categoryDistribution,
-      },
-      details: {
-        recentOrders: recentOrders.map(order => ({
-          ...order,
-          items: order.items.map(item => ({
-            ...item,
-            product: item.product ? {
-              ...item.product,
-              images: JSON.parse(item.product.images || "[]")
-            } : null,
-          })),
+      totalProducts,
+      totalOrders,
+      totalRevenue: Math.round((revenueResult._sum.total || 0) * 100) / 100,
+      totalPageViews: pageViews,
+      totalProductClicks: productClicks,
+      totalWhatsappClicks: whatsappClicks,
+      totalAddToCart: addToCartCount,
+      totalCheckouts: checkoutCount,
+      averageTicket: Math.round(averageTicket * 100) / 100,
+      conversionRate: Math.round(conversionRate * 100) / 100,
+      pendingOrdersCount,
+      prevPageViews: prevPageViewsCount,
+      prevProductClicks: prevProductClicksCount,
+      prevWhatsappClicks: prevWhatsappClicksCount,
+      prevRevenue: prevRevenueResult._sum.total || 0,
+      dailyViews,
+      dailyRevenue,
+      topProducts,
+      ordersByStatus,
+      categoryDistribution,
+      recentOrders: recentOrders.map(order => ({
+        ...order,
+        items: order.items.map(item => ({
+          ...item,
+          product: item.product ? {
+            ...item.product,
+            images: JSON.parse(item.product.images || "[]")
+          } : null,
         })),
-        lowStockProducts,
-      },
+      })),
+      lowStockProducts,
     });
   } catch (error) {
     if (error instanceof AuthenticationError || error instanceof ValidationError) {

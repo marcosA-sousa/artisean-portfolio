@@ -122,7 +122,26 @@ export default function AdminDashboardPage() {
       })
       .then((response) => {
         if (response.success && response.data) {
-          setStats(response.data);
+          // Preencher campos faltantes com defaults
+          const completeStats = {
+            ...response.data,
+            dailyViews: response.data.dailyViews || [],
+            dailyRevenue: response.data.dailyRevenue || [],
+            ordersByStatus: response.data.ordersByStatus || [],
+            totalPageViews: response.data.totalPageViews || 0,
+            totalProductClicks: response.data.totalProductClicks || 0,
+            totalWhatsappClicks: response.data.totalWhatsappClicks || 0,
+            totalAddToCart: response.data.totalAddToCart || 0,
+            totalCheckouts: response.data.totalCheckouts || 0,
+            averageTicket: response.data.averageTicket || 0,
+            prevPageViews: response.data.prevPageViews || 0,
+            prevProductClicks: response.data.prevProductClicks || 0,
+            prevWhatsappClicks: response.data.prevWhatsappClicks || 0,
+            prevOrders: response.data.prevOrders || 0,
+            prevRevenue: response.data.prevRevenue || 0,
+          };
+          
+          setStats(completeStats);
         } else {
           console.error("Resposta inválida:", response);
           setStats(null);
@@ -133,6 +152,7 @@ export default function AdminDashboardPage() {
       })
       .catch((error) => {
         console.error("Erro ao carregar analytics:", error);
+        setStats(null);
         setLoading(false);
         setRefreshing(false);
       });
@@ -231,7 +251,7 @@ export default function AdminDashboardPage() {
           label="Pedidos"
           value={stats.totalOrders}
           color="bg-green-500"
-          change={pctChange(stats.totalOrders, stats.prevOrders + stats.totalOrders)}
+          change={pctChange(stats.totalOrders, stats.prevOrders)}
         />
         <StatCard
           icon={DollarSign}

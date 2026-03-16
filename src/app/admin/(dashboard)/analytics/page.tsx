@@ -94,13 +94,32 @@ export default function AdminAnalyticsPage() {
   const loadData = useCallback(() => {
     setRefreshing(true);
     fetch(`/api/analytics?days=${days}`)
-      .then((r) => r.json())
+      .then((r) => {
+        if (!r.ok) throw new Error(`API error: ${r.status}`);
+        return r.json();
+      })
       .then((response) => {
-        setStats(response.data);
+        if (response.success && response.data) {
+          // Preencher campos faltantes com defaults
+          const completeStats = {
+            ...response.data,
+            dailyViews: response.data.dailyViews || [],
+            dailyRevenue: response.data.dailyRevenue || [],
+            ordersByStatus: response.data.ordersByStatus || [],
+            categoryDistribution: response.data.categoryDistribution || [],
+            topProducts: response.data.topProducts || [],
+          };
+          setStats(completeStats);
+        } else {
+          console.error("Invalid response:", response);
+          setStats(null);
+        }
         setLoading(false);
         setRefreshing(false);
       })
-      .catch(() => {
+      .catch((error) => {
+        console.error("Error loading analytics:", error);
+        setStats(null);
         setLoading(false);
         setRefreshing(false);
       });
